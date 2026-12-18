@@ -1,0 +1,29 @@
+Interviewer: Can you explain what machine learning is in your own words and how it differs from traditional computer programming?
+
+Candidate: To put it simply, traditional computer programing needs data plus any step-by-step rules to get an output. But machine learning only need data and and expected answers and an algorithm learns the patterns to build a model.
+
+Interviewer: Imagine your company wants to use a predictive AI tool to automatically flag which customer service support tickets are likely to result in customer churn (cancellation) within 30 days, so your retention team can step in early. 
+
+How would you evaluate whether this AI model is actually providing business value, and what potential risks or blind spots should your team watch out for when deploying and relying on it?
+
+Candidate: We can evaluate whether this AI model is actually providing business value by comparing whether it reduces cancellations from before and after.
+One of the blind spots could be how often are its flags right and if it misses some customers.
+Finally does the saved revenue outweigh the cost and time of the tool?
+
+Interviewer: Feedback:
+
+Strengths:
+- You correctly identified the core conceptual difference between traditional programming and machine learning in the first question.
+- You touched on a crucial business metric in the second answer: comparing saved revenue against the cost and time of the tool.
+
+Knowledge gaps:
+- Lack of familiarity with standard machine learning evaluation metrics (such as precision, recall, false positives, and false negatives) when discussing how often flags are right and missed customers.
+- Limited understanding of operational and ethical risks in deployment, such as model drift, algorithmic bias, intervention fatigue for the retention team, or the risk of wasting resources on customers who would have stayed anyway.
+
+Incorrect answers:
+- Evaluating value solely by comparing overall cancellations before and after is too simplistic; it fails to isolate the impact of the AI tool from other external factors (seasonality, marketing changes, pricing updates) and doesn't account for whether the retention team actually targeted the right people.
+
+What to review:
+- Basic machine learning performance metrics (Confusion matrix, Precision, Recall, False Positives, False Negatives).
+- Return on Investment (ROI) and A/B testing methodologies for AI implementation in business settings.
+- Operational risks of AI deployment (bias, data drift, and over-reliance on automated predictions).
