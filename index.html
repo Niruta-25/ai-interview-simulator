@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI job interview practice</title>
+<style>
+:root{--bg:#eef2f6;--ink:#14263a;--card:#fff;--me:#d6e6f5;--go:#1f5f99;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#101a26;--ink:#e6eef7;--card:#1a2838;--me:#24486b;--go:#6fb0ea}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:2rem 1rem}
+h1{font:600 1.7rem Georgia,serif}
+.m{white-space:pre-wrap;background:var(--card);padding:.8rem 1rem;border-radius:.6rem;margin:.6rem 0}
+.user{background:var(--me);margin-left:2rem}
+textarea{box-sizing:border-box;width:100%;min-height:7rem;font:inherit;padding:.7rem}
+button{font:inherit;padding:.55rem 1.1rem;margin:.4rem .4rem 0 0;border:0;border-radius:.4rem;background:var(--go);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.5}
+</style></head><body><main>
+<h1>AI job interview practice</h1>
+<p>Two questions, then feedback.</p>
+<div id="log" aria-live="polite"></div>
+<textarea id="answer" aria-label="Your answer" placeholder="Type your answer" hidden></textarea>
+<button id="go">Start interview</button><button id="save" hidden>Download transcript</button>
+<p id="status" role="status"></p>
+<script>
+const $=id=>document.getElementById(id);let history=[];
+function show(m){const d=document.createElement("div");d.className="m "+m.role;d.textContent=(m.role==="user"?"You: ":"Interviewer: ")+m.text;$("log").append(d)}
+$("go").onclick=async()=>{
+  const a=$("answer").value.trim(), done=history.length===5;
+  if(done){history=[];$("log").textContent="";$("save").hidden=true}
+  else if(history.length&&!a){$("status").textContent="Write an answer first.";return}
+  const next=history.length?[...history,{role:"user",text:a}]:[];
+  $("go").disabled=true;$("status").textContent="Thinking…";
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({history:next})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error);
+    if(next.length)show(next.at(-1));
+    history=[...next,{role:"model",text:d.text}];show(history.at(-1));
+    const end=history.length===5;
+    $("answer").value="";$("answer").hidden=end;$("save").hidden=!end;
+    $("go").textContent=end?"Start a new interview":"Send answer";$("status").textContent="";
+  }catch(e){$("status").textContent="Could not get a reply: "+e.message}
+  $("go").disabled=false;
+};
+$("save").onclick=()=>{const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([history.map(m=>(m.role==="user"?"Candidate: ":"Interviewer: ")+m.text).join("\n\n")],{type:"text/plain"}));
+  a.download="website-interview.txt";a.click()};
+</script></main></body></html>

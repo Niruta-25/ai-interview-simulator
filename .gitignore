@@ -1,0 +1,3 @@
+knowledge/*.md
+!knowledge/INDEX.md
+!knowledge/ai-capabilities-and-limitations.md
